@@ -1,12 +1,33 @@
 # LaTeX 工程检查
 
-只检查文字时直接读原文。需要梳理多文件工程时，先确认主文件，再用 PowerShell 7 运行 [Get-ThesisOverview.ps1](../scripts/Get-ThesisOverview.ps1)。下面的示例从论文工程根目录执行，假定主文件名为 `main.tex`。
+只检查文字时直接读原文。需要梳理多文件工程时，先确认主文件，再用 PowerShell 7 运行 [Get-ThesisOverview.ps1](../scripts/Get-ThesisOverview.ps1)。下面的示例从论文工程根目录执行，假定主文件名为 `main.tex`。在 Claude.ai 或其他无法运行 PowerShell 的环境中，直接阅读用户提供的源文件，按实际可见的内容进行核对。
 
 ## 基础检查
+
+根据安装方式设置 `$tool`，选择下面对应的一种即可。
+
+**Codex 个人安装**
 
 ```powershell
 $codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
 $tool = Join-Path $codexHome 'skills/thesis-writing/scripts/Get-ThesisOverview.ps1'
+```
+
+**Claude Code 个人安装**
+
+```powershell
+$tool = Join-Path $HOME '.claude/skills/thesis-writing/scripts/Get-ThesisOverview.ps1'
+```
+
+**Claude Code 项目安装**（在项目根目录运行）
+
+```powershell
+$tool = Join-Path $PWD '.claude/skills/thesis-writing/scripts/Get-ThesisOverview.ps1'
+```
+
+设置路径后，执行以下命令。
+
+```powershell
 $report = & $tool -MainTex '.\main.tex'
 $report.Chapters | Format-Table -AutoSize
 $report.MissingFiles
